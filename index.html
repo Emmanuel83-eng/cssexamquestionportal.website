@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101746" />
+  <title>Examination Submission Portal | Christ Standard Secondary School</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Christ Standard Secondary School home">
+        <img src="assets/school-badge.webp" alt="Christ Standard Secondary School badge" />
+        <span><strong>CHRIST STANDARD</strong><small>SECONDARY SCHOOL · HASTINGS</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="secure-label"><i></i> Examination Office Portal</span>
+        <button class="button button-outline button-small" id="logoutBtn" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <span class="eyebrow">KNOWLEDGE IS POWER</span>
+          <h1>Examination<br /><em>Submission Portal</em></h1>
+          <p>A central place for teachers to submit examination papers and for administrators to review and approve them.</p>
+          <div class="hero-meta"><span>19 Station Road, Hastings</span><span class="meta-dot">•</span><span>Christ Standard Secondary School</span></div>
+        </div>
+        <div class="hero-mark"><img src="assets/school-badge.webp" alt="School crest" /></div>
+      </section>
+
+      <section class="workspace">
+        <div class="welcome-row">
+          <div><span class="section-kicker">WELCOME</span><h2 id="pageHeading">Sign in to continue</h2><p id="pageSubheading">Access the examination submission and review workspace.</p></div>
+          <div class="session-chip"><span class="session-dot"></span> Secure school workspace</div>
+        </div>
+
+        <section class="login-card" id="loginPanel">
+          <div class="login-intro"><div class="login-icon">✦</div><h3>Portal sign in</h3><p>Use your assigned portal account to continue.</p></div>
+          <form id="loginForm" class="login-form">
+            <label for="role">Account type</label>
+            <select id="role" required><option value="teacher">Teacher</option><option value="admin">Administrator</option></select>
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" placeholder="Enter your username" required />
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <p class="form-error" id="loginError" role="alert"></p>
+            <button class="button button-primary button-full" type="submit">Sign in <span>→</span></button>
+          </form>
+          <div class="auth-switch">New teacher? <button class="text-button" id="showRegister" type="button">Create a teacher account</button></div>
+        </section>
+
+        <section class="login-card register-card" id="registerPanel" hidden>
+          <div class="login-intro"><div class="login-icon">＋</div><h3>Create teacher account</h3><p>Register with your school details to access the examination portal.</p></div>
+          <form id="registerForm" class="login-form">
+            <label for="registerName">Full name</label>
+            <input id="registerName" autocomplete="name" placeholder="Enter your full name" required />
+            <label for="registerUsername">Choose a username</label>
+            <input id="registerUsername" autocomplete="username" minlength="4" placeholder="At least 4 characters" required />
+            <label for="registerPassword">Create password</label>
+            <input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter your password" required />
+            <p class="form-error" id="registerError" role="alert"></p>
+            <button class="button button-primary button-full" type="submit">Create account <span>→</span></button>
+          </form>
+          <div class="auth-switch">Already registered? <button class="text-button" id="showLogin" type="button">Return to sign in</button></div>
+          <p class="privacy-note">For this demonstration, accounts are saved only in this browser. Contact the school administrator for a secure, centrally managed account.</p>
+        </section>
+
+        <section id="teacherPanel" hidden>
+          <div class="dashboard-head"><div><span class="section-kicker">TEACHER WORKSPACE</span><h2>Good day, <span id="teacherName">Teacher</span></h2><p>Submit your examination questions and keep track of their review status.</p></div><div class="role-pill">TEACHER ACCOUNT</div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon blue">↥</span><div><small>Total submissions</small><strong id="teacherTotal">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon amber">◷</span><div><small>Pending review</small><strong id="teacherPending">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon green">✓</span><div><small>Approved papers</small><strong id="teacherApproved">0</strong></div></article>
+          </div>
+          <div class="content-grid">
+            <section class="panel upload-panel"><div class="panel-heading"><div><span class="section-kicker">NEW SUBMISSION</span><h3>Upload examination paper</h3></div><span class="heading-icon">＋</span></div>
+              <form id="uploadForm">
+                <div class="field-grid"><div class="field"><label for="subject">Subject</label><input id="subject" placeholder="e.g. Mathematics" required /></div><div class="field"><label for="classLevel">Class / Level</label><select id="classLevel" required><option value="">Select class</option><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SSS 1</option><option>SSS 2</option><option>SSS 3</option></select></div><div class="field"><label for="examType">Examination type</label><select id="examType" required><option value="">Select type</option><option>Continuous Assessment</option><option>Mid-Term Examination</option><option>End of Term Examination</option><option>Mock Examination</option><option>Other</option></select></div><div class="field"><label for="academicYear">Academic year / term</label><input id="academicYear" placeholder="e.g. 2026/2027 - First Term" required /></div></div>
+                <div class="field"><label for="paperFile">Examination question file</label><label class="file-drop" for="paperFile"><span class="upload-symbol">↑</span><strong>Choose a file to upload</strong><small>PDF, DOC or DOCX · Maximum 10 MB</small><span class="file-name" id="fileName">No file selected</span></label><input class="visually-hidden" id="paperFile" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required /></div>
+                <div class="field"><label for="teacherNote">Note to administrator <span class="optional">(optional)</span></label><textarea id="teacherNote" rows="3" placeholder="Add any relevant instructions or notes..."></textarea></div>
+                <button class="button button-primary" type="submit">Submit examination paper <span>→</span></button><p class="privacy-note">Your submission will be listed as pending until it has been reviewed.</p>
+              </form>
+            </section>
+            <section class="panel submissions-panel"><div class="panel-heading"><div><span class="section-kicker">SUBMISSION HISTORY</span><h3>My submissions</h3></div><span class="count-badge" id="mySubmissionCount">0</span></div><div id="teacherSubmissions" class="submission-list"><div class="empty-state"><span>▤</span><strong>No submissions yet</strong><p>Your uploaded examination papers will appear here.</p></div></div></section>
+          </div>
+        </section>
+
+        <section id="adminPanel" hidden>
+          <div class="dashboard-head"><div><span class="section-kicker">ADMINISTRATOR WORKSPACE</span><h2>Submission review centre</h2><p>Review examination papers submitted by teachers and record approval decisions.</p></div><div class="role-pill admin-pill">ADMINISTRATOR</div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon blue">▤</span><div><small>All submissions</small><strong id="adminTotal">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon amber">◷</span><div><small>Awaiting review</small><strong id="adminPending">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon green">✓</span><div><small>Approved</small><strong id="adminApproved">0</strong></div></article>
+          </div>
+          <section class="panel review-panel"><div class="panel-heading review-heading"><div><span class="section-kicker">PAPER MANAGEMENT</span><h3>All examination submissions</h3></div><div class="filter-wrap"><label for="statusFilter">Filter</label><select id="statusFilter"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Revision requested">Revision requested</option></select></div></div><div id="adminSubmissions" class="admin-submissions"><div class="empty-state"><span>▤</span><strong>No papers submitted</strong><p>Teacher submissions will appear here for review.</p></div></div></section>
+        </section>
+        <footer class="footer"><span>© <span id="year"></span> Christ Standard Secondary School</span><span>KNOWLEDGE IS POWER</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
